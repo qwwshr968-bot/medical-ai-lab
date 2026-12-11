@@ -1,0 +1,30 @@
+scope: frozen_train_only
+seed: 42
+folds: [1, 2, 3, 4, 5]
+families: [lr, rf, xgb]
+shared_patients_per_fold: 1000
+patients_per_fold_batch: 250
+background_records: 16
+cpu: {outer_jobs: 1, model_threads: 6, blas_threads: 2}
+tolerance:
+  replay_probability: 1.0e-12
+  probability_additivity: 1.0e-5
+  native_margin_additivity: 5.0e-5
+explainers:
+  lr: {type: exact_linear_interventional, output: log_odds, background: outer_fit_sample}
+  rf: {type: TreeExplainer_interventional, output: probability, background: outer_fit_sample}
+  xgb: {type: native_TreeSHAP_path_dependent, output: log_odds, background: historical_outer_fit_tree_cover}
+permutation:
+  repeat: 5
+  unit: encounter
+  scope: shared_held_patients
+  fields: all_original_and_prespecified_groups
+  primary: ap_loss
+dependence: [number_inpatient, number_emergency, number_outpatient, age, time_in_hospital, num_medications, A1Cresult, max_glu_serum]
+interactions:
+  - [age, number_inpatient]
+  - [number_inpatient, number_emergency]
+  - [A1Cresult, time_in_hospital]
+  - [diabetesMed, number_inpatient]
+cases: {per_cell: 2, low_quantile: 0.10, high_quantile: 0.90, unique_patients_within_model: true}
+

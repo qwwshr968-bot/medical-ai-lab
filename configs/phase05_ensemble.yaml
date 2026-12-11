@@ -1,0 +1,32 @@
+version: phase05_ensemble_v1_2
+project: Independent Research Project 002
+experiment: Baseline 001
+authorization_date: '2026-12-10'
+cohort: cohort_v1
+split: split_v1
+preprocessing: preprocessing_v1
+seed: 42
+folds: 5
+candidates: 24
+outer_workers: 1
+threads: 6
+blas_threads: 1
+input: {rf: dense_float32_explicit_zero_v1, xgb: dense_float32_explicit_zero_v1}
+primary: average_precision
+secondary: auroc
+tie_tolerance: 0.00000001
+reload_absolute_tolerance: {rf: 0.000000000001, xgb: 0.0}
+scope: phase05_ensembles
+sampling: natural
+test: sealed
+early_stopping: false
+device_rule: CUDA if verified and median fit faster by at least 10 percent
+resources: {min_disk_gib: 15, min_available_ram_gib: 3, max_worker_rss_gib: 8, max_gpu_usage_fraction: 0.90}
+rf:
+  fixed: {bootstrap: true, criterion: gini, class_weight: null, random_state: 42, warm_start: false, oob_score: false, n_jobs: 6}
+  reference: {n_estimators: 400, max_depth: 16, min_samples_split: 5, min_samples_leaf: 5, max_features: sqrt}
+  space: {n_estimators: [200, 400, 600], max_depth: [8, 12, 16, 24, null], min_samples_split: [2, 5, 10, 20], min_samples_leaf: [1, 5, 10, 20], max_features: [sqrt, 0.3, 0.5]}
+xgb:
+  fixed: {objective: 'binary:logistic', tree_method: hist, scale_pos_weight: 1, random_state: 42, n_jobs: 6, eval_metric: logloss}
+  reference: {n_estimators: 400, max_depth: 4, learning_rate: 0.05, min_child_weight: 3, subsample: 0.85, colsample_bytree: 0.8, gamma: 0, reg_alpha: 0.01, reg_lambda: 5}
+  space: {n_estimators: [200, 400, 600, 800], max_depth: [3, 4, 5, 6, 8], learning_rate: [0.01, 0.03, 0.05, 0.1], min_child_weight: [1, 3, 5, 10], subsample: [0.7, 0.85, 1.0], colsample_bytree: [0.6, 0.8, 1.0], gamma: [0, 0.1, 0.5, 1], reg_alpha: [0, 0.01, 0.1, 1], reg_lambda: [1, 5, 10]}

@@ -1,0 +1,50 @@
+version: clinical_features_v1
+prediction_time: completed discharge
+numeric: [time_in_hospital, number_outpatient, number_emergency, number_inpatient, num_lab_procedures, num_medications]
+categorical:
+  - age
+  - gender
+  - admission_type_id
+  - admission_source_id
+  - medical_specialty
+  - A1Cresult
+  - max_glu_serum
+  - insulin
+  - diabetesMed
+  - change
+  - metformin
+  - repaglinide
+  - nateglinide
+  - chlorpropamide
+  - glimepiride
+  - acetohexamide
+  - glipizide
+  - glyburide
+  - tolbutamide
+  - pioglitazone
+  - rosiglitazone
+  - acarbose
+  - miglitol
+  - troglitazone
+  - tolazamide
+  - examide
+  - citoglipton
+  - glyburide-metformin
+  - glipizide-metformin
+  - glimepiride-pioglitazone
+  - metformin-rosiglitazone
+  - metformin-pioglitazone
+special_levels: {missing: __MISSING__, unknown: __UNKNOWN__, unmeasured: 'None'}
+timing_review_excluded: [diag_1, diag_2, diag_3, number_diagnoses, num_procedures]
+icd_candidate_columns: [diag_1_group, diag_2_group, diag_3_group]
+governance_excluded:
+  [patient_nbr, encounter_id, readmitted, readmission_early_binary, discharge_disposition_id,
+   cohort_membership, primary_included, s1_included, first_exclusion_reason,
+   all_exclusion_reasons, partition, fold, full_source_patient_encounter_count]
+comparison_only: [payer_code, race]
+trace_only: [weight]
+fairness_metadata: [race, gender, age]
+one_hot: {handle_unknown: ignore, sparse_output: true, rare_threshold: null}
+numeric_imputer: median_from_fit_partition
+logistic_scaler: standard
+tree_scaler: passthrough

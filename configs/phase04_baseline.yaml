@@ -1,0 +1,28 @@
+version: phase04_baseline_v1
+scope: phase04_baseline
+project: Independent Research Project 002
+experiment: Baseline 001
+audit_commit: 5cb4fdf64aa0b67feeef2328efdba85e1d0afe03
+authorization_date: '2026-12-10'
+predictor_availability: Predictor availability at discharge was assumed based on the original dataset documentation. As individual medication and coding timestamps were unavailable, the temporal availability of all predictors could not be independently verified.
+cohort: cohort_v1
+split: split_v1
+preprocessing: preprocessing_v1
+seed: 42
+device: cpu
+threads: 4
+outer_workers: 1
+folds: 5
+models: [M00_Dummy_Prior, M01_LR_L2]
+dummy: {strategy: prior, random_state: 42}
+logistic: {penalty: l2, solver: lbfgs, fit_intercept: true, class_weight: null, max_iter: 2000, tol: 0.0001, random_state: 42, warm_start: false}
+search_C: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+selection: maximum arithmetic mean of five fold average precision scores
+tie_absolute_tolerance: 0.00000001
+tie_break: smaller C
+validation: evaluated once both final models and selected C are committed
+test_access: sealed
+calibration_bins: 10
+threshold_reference: 0.5
+sampling: natural
+resume: complete fold or trial only

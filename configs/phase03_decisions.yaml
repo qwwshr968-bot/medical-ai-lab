@@ -1,0 +1,19 @@
+version: split_v1
+cohort: cohort_v1
+effective_date: '2026-12-10'
+approval_source: Researcher Phase 3 authorization
+seed: 42
+ratios: {train: 0.70, validation: 0.15, test: 0.15}
+prediction_unit: encounter_id
+grouping_unit: patient_nbr
+cv: {algorithm: StratifiedGroupKFold, folds: 5, shuffle: true, seed: 42}
+primary_metric: Average Precision
+secondary_metric: AUROC
+exclude_primary: [weight, payer_code, race, discharge_disposition_id]
+retain_specialty_missing_level: true
+icd: retain_original_and_use_conservative_grouping
+class_balance: natural
+smote: false
+future_comparison: training_only_class_weighting
+real_classifier_fit: locked
+independent_audit_required: Cursor

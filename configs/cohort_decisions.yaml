@@ -1,0 +1,24 @@
+version: cohort_v1
+effective_date: '2026-12-10'
+approval_source: Phase 2 researcher instruction, Decisions 01–08
+minimum_age_band_lower_years: 20
+raw_target: readmitted
+binary_target: readmission_early_binary
+outcome_mapping: {'<30': 1, '>30': 0, 'NO': 0}
+grouping_unit: patient_nbr
+prediction_unit: encounter_id
+prediction_time: At discharge
+retain_all_eligible_encounters: true
+disposition_as_predictor: prohibited_including_derived_and_proxy_forms
+sensitivity_s1: explicit_unknown_or_not_available_only
+decisions:
+  D01: Retain released age bands with lower bound at least 20.
+  D02: Exclude in-hospital deaths and all death-related dispositions.
+  D03: Exclude hospice care dispositions.
+  D04: Exclude acute hospital transfers from the post-discharge risk scenario.
+  D05: Retain reliably mapped rehabilitation and long-term or skilled nursing care.
+  D06: Exclude unknown, unavailable, and unreliable dispositions from the primary cohort.
+  D07: Retain every eligible encounter, with patient grouping for future splits and resampling.
+  D08: Reserve discharge disposition for cohort governance and description; prohibit predictors derived from or proxying it.
+review_resolution: {'5': exclude, '9': exclude, '12': exclude, '27': exclude, '28': exclude}
+review_approval_source: 'Researcher clarification, 2026-12-10: exclude these five codes from primary and S1, then freeze'

@@ -1,0 +1,10 @@
+status: draft_pending_review
+study_design: retrospective clinical prediction study
+prediction_time: discharge
+prediction_unit: eligible encounter
+grouping_unit: patient
+target: readmitted
+positive: '<30'
+exclude_from_features: [patient_nbr, encounter_id, readmitted]
+models: [dummy, logistic_regression, random_forest, xgboost]
+protocol: docs/RESEARCH_PROTOCOL_DRAFT.md

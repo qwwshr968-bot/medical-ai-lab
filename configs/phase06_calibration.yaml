@@ -1,0 +1,17 @@
+version: phase06_development_calibration_v1
+prior_commit: c38cb4a0afd879b3590ef413300f359007b888be
+models: [M01_LR_L2, M02_RandomForest, M03_XGBoost]
+reference: M00_Dummy_Prior
+train_source: selected_non_nested_grouped_oof_only
+methods: [original, sigmoid, isotonic]
+sigmoid: {input: clipped_logit, clip: 1.0e-12, fit_intercept: true, penalty: null, solver: lbfgs, tol: 1.0e-10, max_iter: 1000}
+isotonic: {increasing: true, out_of_bounds: clip, y_min: 0.0, y_max: 1.0}
+calibration_bins: 10
+reference_threshold: 0.50
+dca: {start_percent: 1, end_percent: 99, step_percent: 1, focus_end_percent: 30, display_points: [5, 10, 15, 20, 30]}
+bootstrap: {replicates: 2000, seed: 42, scope: paired_patient_delta_brier_and_log_loss_vs_original}
+validation: development_evaluation_only
+test: sealed
+base_classifier_fits: false
+optimization_execution: false
+threshold_optimization: false

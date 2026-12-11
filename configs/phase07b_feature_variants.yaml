@@ -1,0 +1,20 @@
+version: clinical_feature_variants_phase07b_v1
+parent: configs/FEATURE_SCHEMA.yaml
+preserve_all_parent_fields: true
+prediction_time: completed discharge
+age: use recorded ten-year interval labels
+missingness_indicator: excluded as duplicate of existing unmeasured one-hot category
+F0:
+  numeric: []
+  categorical: []
+F1:
+  numeric:
+    prior_inpatient_log1p: {source: number_inpatient, transform: log1p, meaning: diminishing effect of additional previous admissions}
+    prior_emergency_log1p: {source: number_emergency, transform: log1p, meaning: diminishing effect of additional prior ED visits}
+  categorical: []
+F2:
+  numeric: []
+  categorical:
+    age_prior_inpatient: {sources: [age, number_inpatient], transform: age_interval_by_prior_inpatient_any, meaning: admission history across age intervals}
+    prior_ed_by_prior_inpatient: {sources: [number_emergency, number_inpatient], transform: previous_use_flags, meaning: joint history of emergency and inpatient care}
+    medication_prior_inpatient: {sources: [diabetesMed, number_inpatient], transform: medication_by_prior_inpatient_any, meaning: recorded diabetes medication use alongside previous admission history}

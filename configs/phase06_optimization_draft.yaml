@@ -1,0 +1,37 @@
+version: phase06_optimization_draft_v1
+state: proposal_only
+training_authorized: false
+base_schema: configs/FEATURE_SCHEMA.yaml
+frozen_schema_replacement_authorized: false
+feature_variant_requires_new_schema: true
+feature_variant_requires_timing_review: true
+protocol: docs/PHASE06_CALIBRATION_PROTOCOL.md
+scope: grouped_nested_train_only
+seed: 42
+outer_folds: 5
+inner_folds: 5
+model_selection_metric: average_precision
+paired_patient_bootstrap_replicates: 2000
+xgb_local:
+  space: {n_estimators: [800, 1000, 1200], learning_rate: [0.005, 0.01, 0.02], max_depth: [3, 4, 5], min_child_weight: [1, 3, 5]}
+  other_parameters: reuse_phase05_winner
+  candidates: 16
+  method: fixed_seed_sample_without_replacement_including_phase05_reference
+rf_local:
+  space: {n_estimators: [200, 400, 600], max_depth: [6, 8, 10, 12], min_samples_leaf: [10, 20, 30, 40]}
+  other_parameters: reuse_phase05_winner
+  candidates: 12
+  method: fixed_seed_sample_without_replacement_including_phase05_reference
+class_weight:
+  positive_weight_multipliers: [1.0, 1.5, 2.0, 3.0]
+  negative_weight: 1.0
+  arm: separate_from_local_search
+  models: [logistic, random_forest, xgboost]
+derived_feature_proposals:
+  - nonlinearity_of_prior_inpatient_count
+  - prior_emergency_by_inpatient_utilization
+  - age_by_prior_utilization
+  - glucose_and_hba1c_recorded_test_indicators
+  - medication_status_composites
+validation_retuning: forbidden
+sealed_test: true

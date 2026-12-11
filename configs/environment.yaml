@@ -1,0 +1,6 @@
+python: '3.12'
+default_device: cpu
+cpu_threads: 2
+outer_jobs: 1
+port: 8502
+bind: 127.0.0.1

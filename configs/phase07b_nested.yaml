@@ -1,0 +1,34 @@
+version: phase07b_nested_v1_1
+project: Independent Research Project 002
+experiment: Baseline 001 · Phase 7B targeted optimization
+seed: 42
+outer_folds: 5
+inner_folds: 3
+threads: 6
+blas_threads: 1
+outer_workers: 1
+train_scope: frozen_train_only
+validation: historical_aggregates_only
+test: sealed
+base_training_final: false
+formal_calibration: false
+early_stopping: false
+sampling: natural
+primary_metric: average_precision
+weight_tie_tolerance: 1.0e-8
+feature_simplicity_tolerance: 0.001
+thresholds: [0.1, 0.15, 0.5]
+weights: [1.0, 1.5, 2.0, 3.0]
+bootstrap_replicates: 2000
+resources: {min_disk_gib: 15, min_available_ram_gib: 3, max_worker_rss_gib: 8, max_gpu_usage_fraction: 0.90}
+xgb_local_space:
+  n_estimators: [800, 1000, 1200]
+  learning_rate: [0.005, 0.01, 0.02]
+  max_depth: [3, 4, 5]
+  min_child_weight: [1, 3, 5]
+  subsample: [0.7, 0.85]
+  colsample_bytree: [0.6, 0.8]
+  gamma: [0, 0.1, 0.3]
+  reg_alpha: [0, 0.01, 0.1]
+  reg_lambda: [3, 5, 10]
+xgb_local_count: 6

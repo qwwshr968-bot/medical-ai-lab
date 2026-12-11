@@ -1,0 +1,20 @@
+name: Medical AI Lab
+subtitle: Clinical Data Science & Intelligent Healthcare Research Workbench
+project_id: Independent Research Project 002
+experiment_id: Baseline 001
+title: Interpretable and Calibrated Machine Learning for 30-Day Hospital Readmission Risk Prediction in Patients with Diabetes
+phase: 7
+official_audit: authorized
+formal_data: locked
+formal_cohort_freeze: authorized
+formal_split: authorized
+sealed_test_access: locked
+real_preprocessor_training_only: authorized
+formal_training: locked
+phase04_baseline_training: authorized
+phase05_ensemble_training: authorized
+phase06_calibration_research: authorized
+phase07b_nested_research: authorized
+formal_test: locked
+default_locale: en
+port: 8502

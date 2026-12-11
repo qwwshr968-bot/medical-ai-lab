@@ -1,0 +1,47 @@
+scope: frozen_train_only
+seed: 42
+clusters: patient_nbr
+design_unit: encounter
+groups:
+  A: [age, gender]
+  B: [number_inpatient, number_emergency, number_outpatient]
+  C: [time_in_hospital, admission_type_id, admission_source_id, medical_specialty]
+  D: [num_lab_procedures, A1Cresult, max_glu_serum]
+  E: [num_medications, insulin, diabetesMed, change, metformin, repaglinide, nateglinide, chlorpropamide, glimepiride, acetohexamide, glipizide, glyburide, tolbutamide, pioglitazone, rosiglitazone, acarbose, miglitol, troglitazone, tolazamide, examide, citoglipton, glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone, metformin-rosiglitazone, metformin-pioglitazone]
+references:
+  age: '[60-70)'
+  gender: Female
+  admission_type_id: '1'
+  admission_source_id: '7'
+  medical_specialty: InternalMedicine
+  A1Cresult: 'None'
+  max_glu_serum: 'None'
+  diabetesMed: 'No'
+  change: 'No'
+  other_drugs: 'No'
+numeric:
+  number_inpatient: {form: log2_plus_one, step: 1}
+  number_emergency: {form: log2_plus_one, step: 1}
+  number_outpatient: {form: log2_plus_one, step: 1}
+  time_in_hospital: {form: linear, step: 1}
+  num_lab_procedures: {form: linear, step: 10}
+  num_medications: {form: linear, step: 5}
+adjustment:
+  A: [age, gender]
+  B: [number_inpatient, number_emergency, number_outpatient]
+  C: [time_in_hospital, admission_type_id, admission_source_id, medical_specialty]
+  D: [num_lab_procedures, A1Cresult, max_glu_serum, num_medications, insulin, diabetesMed]
+rare_levels: {min_encounters: 50, min_binary_events_in_level: 5}
+adjusted_level_count_floor: {medical_specialty: 500}
+gender_inference_levels: [Female, Male]
+laboratory_adjustment: [age, gender, number_inpatient, number_emergency, number_outpatient, time_in_hospital, num_lab_procedures, insulin]
+nonlinear:
+  number_inpatient: {upper_bounds: [0, 1, 2], labels: ['0', '1', '2', '3+']}
+  number_emergency: {upper_bounds: [0, 1, 2], labels: ['0', '1', '2', '3+']}
+  number_outpatient: {upper_bounds: [0, 1, 2], labels: ['0', '1', '2', '3+']}
+  time_in_hospital: {upper_bounds: [3, 7, 10], labels: ['1–3', '4–7', '8–10', '11–14']}
+fdr: [unadjusted_omnibus, unadjusted_contrasts, adjusted_D_omnibus, adjusted_D_contrasts, adjusted_A_to_C_omnibus, adjusted_A_to_C_contrasts, nonlinear_omnibus, nonlinear_contrasts, laboratory_omnibus, laboratory_contrasts]
+bootstrap: {replicates: 2000, seed: 42, sampling: paired_patient, alpha: 0.05}
+metrics: [ap, auroc, brier, log_loss]
+ablation: {families: [lr, xgb], folds: 5, fit_tasks: 90, historical_full: reuse}
+

@@ -1,0 +1,18 @@
+version: icd9_broad_v1
+reference: Strack et al. 2014 Table 2, DOI 10.1155/2014/781670
+historical_reference: CDC NCHS ICD-9-CM FY2009 effective 2008-10-01, CMS v26
+scope: Broad published category only; no exact code validation or repair
+publication: https://pmc.ncbi.nlm.nih.gov/articles/PMC3996476/#tab2
+historical_catalog: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD9-CM/2008/
+numeric_ranges:
+  Diabetes: [[250, 250]]
+  Circulatory diseases: [[390, 459], [785, 785]]
+  Respiratory diseases: [[460, 519], [786, 786]]
+  Digestive diseases: [[520, 579], [787, 787]]
+  Genitourinary diseases: [[580, 629], [788, 788]]
+  Neoplasms: [[140, 239]]
+  Musculoskeletal diseases: [[710, 739]]
+  Other reliably grouped diagnoses: [[1, 139], [240, 249], [251, 289], [290, 359], [630, 709], [800, 999]]
+supplemental_policy: Preserve raw V/E strings and defer disease interpretation
+unresolved: Unresolved diagnosis code
+missing: Missing diagnosis
